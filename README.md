@@ -1,18 +1,69 @@
-# Hưng Long Mini Mart – UI v3.1
+# Hệ thống quản lý siêu thị Hưng Long Mini Mart
 
-Bản v3.1 tập trung sửa bố cục WinForms, chưa kết nối nghiệp vụ với SQL Server.
+## 1. Giới thiệu
 
-## Thay đổi
-- `FrmMain`: dùng TableLayoutPanel hai cột để dành vùng riêng cho sidebar và workspace, không còn chồng lấn sidebar lên nội dung; vùng tiêu đề và nội dung được chia theo hàng.
-- Dashboard: bỏ các chiều rộng cố định ở khu vực truy cập nhanh; dùng FlowLayoutPanel tự xuống dòng và các vùng bố cục lấp đầy.
-- `FrmModule`: thanh công cụ tự xuống dòng khi cửa sổ hẹp; vùng bảng dữ liệu chiếm phần còn lại.
-- `FrmPOS`: chia vùng bán hàng bằng SplitContainer có tỷ lệ thích ứng; thông tin hóa đơn dùng TableLayoutPanel thay cho tọa độ cố định.
-- `FrmDangNhap`, `AppTheme`, `Program` và project giữ nguyên từ v3.
+**Hưng Long Mini Mart** là phần mềm quản lý hoạt động bán hàng và kho hàng được xây dựng nhằm hỗ trợ các nghiệp vụ quản lý cơ bản tại cửa hàng bán lẻ. Hệ thống được phát triển bằng C# Windows Forms và sử dụng Microsoft SQL Server để lưu trữ, quản lý dữ liệu.
 
-## Cách kiểm tra
-1. Giải nén ZIP vào thư mục mới, không ghi đè v2/v3.
-2. Mở `QuanLySieuThi.csproj` bằng Visual Studio.
-3. Build Solution, sau đó nhấn F5.
-4. Kiểm tra FrmMain và các menu trên kích thước cửa sổ hiện tại.
+Đây là sản phẩm thuộc đề tài chuyên đề thực tập: **Xây dựng hệ thống thông tin quản lý kho hàng và bán hàng tại Hưng Long Mini Mart**.
 
-Lưu ý: Bản này đã được chỉnh sửa mã nguồn nhưng chưa được biên dịch/chạy kiểm chứng trong môi trường Windows/Visual Studio. Các màn hình vẫn là khung giao diện, chưa có kết nối dữ liệu thực.
+## 2. Công nghệ sử dụng
+
+- **Ngôn ngữ lập trình:** C#
+- **Nền tảng giao diện:** Windows Forms (.NET)
+- **Hệ quản trị cơ sở dữ liệu:** Microsoft SQL Server
+- **Truy cập dữ liệu:** ADO.NET
+- **Môi trường phát triển:** Visual Studio
+- **Quản lý mã nguồn:** Git và GitHub
+
+## 3. Các chức năng chính
+
+### Quản lý bán hàng
+- Tạo và xử lý hóa đơn bán hàng.
+- Tìm kiếm sản phẩm và kiểm tra số lượng tồn kho.
+- Hỗ trợ nhiều phương thức thanh toán.
+- Quản lý thông tin khách hàng và tích lũy điểm.
+
+### Quản lý kho hàng
+- Quản lý sản phẩm và nhà cung cấp.
+- Lập phiếu nhập hàng.
+- Theo dõi lô hàng và hạn sử dụng.
+- Kiểm kê và điều chỉnh tồn kho.
+- Ghi nhận, xử lý hàng hóa bị lỗi.
+
+### Quản lý và báo cáo
+- Quản lý tài khoản và phân quyền người dùng.
+- Quản lý nhân viên và khách hàng.
+- Thống kê doanh thu.
+- Thống kê sản phẩm bán chạy.
+- Theo dõi tình hình tồn kho, hàng sắp hết và lô hàng sắp hết hạn.
+
+## 4. Các vai trò người dùng
+
+Hệ thống hỗ trợ ba nhóm người dùng:
+
+- **Quản trị viên:** Quản lý hệ thống và thực hiện các nghiệp vụ được phân quyền.
+- **Nhân viên bán hàng:** Thực hiện nghiệp vụ bán hàng và quản lý hóa đơn, khách hàng.
+- **Nhân viên kho:** Thực hiện nghiệp vụ nhập hàng, kiểm kê và quản lý kho.
+
+## 5. Cài đặt và chạy chương trình
+
+1. Cài đặt Visual Studio và Microsoft SQL Server.
+2. Tải mã nguồn từ repository.
+3. Mở solution bằng Visual Studio.
+4. Tạo cơ sở dữ liệu SQL Server theo cấu trúc và dữ liệu được cung cấp trong thư mục dự án.
+5. Cập nhật chuỗi kết nối cơ sở dữ liệu trong mã nguồn cho phù hợp với máy tính đang sử dụng.
+6. Build Solution và chạy chương trình.
+
+## 6. Cấu trúc dự án
+
+Mã nguồn được tổ chức theo các thành phần chính:
+
+- Các Form giao diện Windows Forms.
+- Các lớp xử lý nghiệp vụ.
+- Các lớp truy cập và kết nối cơ sở dữ liệu.
+- Các thành phần xác thực và phân quyền.
+- Cơ sở dữ liệu SQL Server.
+
+## 7. Mục đích dự án
+
+Dự án được thực hiện trong khuôn khổ học tập và thực tập, nhằm vận dụng kiến thức về phân tích, thiết kế hệ thống thông tin, lập trình ứng dụng và quản trị cơ sở dữ liệu vào giải quyết bài toán quản lý bán hàng và kho hàng tại cửa hàng bán lẻ.
